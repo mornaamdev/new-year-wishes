@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  color: white;
+  background: linear-gradient(135deg, #08051c, #251044, #09051b);
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 450px;
+  padding: 30px 20px;
+  border: 2px solid #d9a52b;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.07);
+  box-shadow: 0 0 25px #d9a52b55;
+}
+
+h1 {
+  color: #ffd76a;
+  font-size: 32px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  border-radius: 10px;
+  border: none;
+  font-size: 17px;
+  margin: 15px 0;
+}
+
+button {
+  padding: 13px 22px;
+  margin: 7px;
+  border: none;
+  border-radius: 25px;
+  background: #eab83f;
+  color: #160d24;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#wish {
+  display: none;
+  margin-top: 25px;
+}
+
+#wish h2 {
+  color: #ffd76a;
+  font-size: 27px;
+}
+
+.message {
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>🎆 Happy New Year 2027 🎆</h1>
+
+  <p>Enter Your Name to Get a Special Wish!</p>
+
+  <input
+    type="text"
+    id="name"
+    placeholder="Enter Your Name"
+  >
+
+  <button onclick="createWish()">
+    Create My Wish ❤️
+  </button>
+
+  <div id="wish">
+    <h2>🎉 Happy New Year! 🎉</h2>
+
+    <h3 id="visitor"></h3>
+
+    <p class="message">
+      May this New Year bring you happiness,
+      success, good health and endless joy.
+      Have a wonderful 2027! ❤️
+    </p>
+
+    <button onclick="shareWish()">
+      Share Your Wish 📲
+    </button>
+  </div>
+
+</div>
+
+<script>
+
+function createWish() {
+  let name = document.getElementById("name").value.trim();
+
+  if (!name) {
+    alert("Please enter your name!");
+    return;
+  }
+
+  document.getElementById("visitor").textContent =
+    "Dear " + name + "!";
+
+  document.getElementById("wish").style.display = "block";
+
+  const url = new URL(window.location.href);
+  url.searchParams.set("name", name);
+  history.replaceState(null, "", url);
+}
+
+function shareWish() {
+  let name = document.getElementById("name").value.trim();
+
+  if (!name) {
+    alert("Please enter your name!");
+    return;
+  }
+
+  const url = new URL(window.location.href);
+  url.searchParams.set("name", name);
+
+  const message =
+    "🎆 Happy New Year 2027! 🎆\n" +
+    "A special wish for " + name + "!\n" +
+    url.toString();
+
+  const whatsapp =
+    "https://wa.me/?text=" + encodeURIComponent(message);
+
+  window.open(whatsapp, "_blank");
+}
+
+const params = new URLSearchParams(window.location.search);
+const sharedName = params.get("name");
+
+if (sharedName) {
+  document.getElementById("name").value = sharedName;
+  createWish();
+}
+
+</script>
+
+</body>
+</html>
